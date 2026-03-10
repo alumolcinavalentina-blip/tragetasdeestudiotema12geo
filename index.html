@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espacios Rurales y Urbanos</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f0e8;--paper:#fffef9;--ink:#2c2416;--dim:#7a6e5f;--line:#e0d8c8;
+  --c1:#c0392b;--c2:#2980b9;--c3:#27ae60;--c4:#8e44ad;--c5:#d35400;--c6:#16a085;--c7:#c0392b;
+  --shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+
+/* HEADER */
+.header{text-align:center;max-width:720px;margin:0 auto 36px;}
+.header-label{font-family:'Inter',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.header h1{font-family:'Lora',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.2;}
+.header p{margin-top:10px;font-size:.88rem;color:var(--dim);line-height:1.6;}
+.divider{width:60px;height:2px;background:var(--ink);margin:18px auto 0;opacity:.15;}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1100px;margin:0 auto;}
+
+/* CARD */
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cc);padding:22px 20px 18px;cursor:pointer;position:relative;transition:box-shadow .2s,transform .2s;box-shadow:var(--shadow);}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card-num{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cc);font-weight:600;margin-bottom:6px;}
+.card h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+.card-preview{font-size:.82rem;color:var(--dim);line-height:1.55;}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--cc);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+.card-footer span{opacity:.5;font-size:.7rem;color:var(--dim);}
+
+/* MODAL OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(44,36,22,0.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 32px;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;}
+.ov.on{opacity:1;pointer-events:all;}
+
+/* MODAL */
+.modal{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--mc);width:100%;max-width:820px;margin:auto;transform:translateY(12px) scale(.98);transition:transform .28s;box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.ov.on .modal{transform:none;}
+
+.mhead{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--paper);z-index:5;}
+.mhead-l{}
+.mnum{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;color:var(--ink);}
+.mclose{background:none;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,color .2s;}
+.mclose:hover{border-color:var(--mc);color:var(--ink);}
+
+.mbody{padding:24px 26px 36px;}
+
+/* CONTENT ELEMENTS */
+.sec{margin-bottom:24px;}
+.sec-title{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+
+.def{background:#f9f6f0;border-left:3px solid var(--mc);padding:10px 14px;margin-bottom:12px;font-size:.9rem;line-height:1.65;color:var(--ink);}
+.def strong{color:var(--mc);}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:7px;}
+ul.clean li{display:flex;gap:10px;font-size:.88rem;line-height:1.6;color:#3a3228;}
+ul.clean li::before{content:'—';color:var(--mc);flex-shrink:0;font-weight:600;}
+ul.clean li strong{color:var(--ink);}
+
+/* TABLE */
+table.t{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:4px;}
+table.t th{background:#f0ebe0;color:var(--ink);font-weight:600;padding:8px 12px;text-align:left;border:1px solid var(--line);}
+table.t td{padding:8px 12px;border:1px solid var(--line);color:#3a3228;vertical-align:top;line-height:1.5;}
+table.t tr:nth-child(even) td{background:#faf7f2;}
+
+/* KEY CONCEPT */
+.kc{display:inline-block;background:#f0ebe0;border:1px solid var(--line);padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--ink);margin:2px 2px 4px 0;}
+
+/* TWO COL */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.box{background:#f9f6f0;border:1px solid var(--line);padding:13px 14px;}
+.box h4{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:8px;}
+
+/* SUMMARY */
+.summary{background:#f0ebe0;border:1px solid #d8d0bc;padding:13px 16px;margin-top:24px;}
+.summary-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.summary p{font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.7;color:var(--ink);}
+
+/* COLORS */
+.cc1{--cc:#c0392b;} .cc2{--cc:#2980b9;} .cc3{--cc:#27ae60;} .cc4{--cc:#8e44ad;} .cc5{--cc:#d35400;} .cc6{--cc:#16a085;} .cc7{--cc:#b7860b;}
+.mc1{--mc:#c0392b;} .mc2{--mc:#2980b9;} .mc3{--mc:#27ae60;} .mc4{--mc:#8e44ad;} .mc5{--mc:#d35400;} .mc6{--mc:#16a085;} .mc7{--mc:#b7860b;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Geografía e Historia · Tema completo</div>
+  <h1>Espacios Rurales y Urbanos</h1>
+  <p>7 puntos · Haz clic en una tarjeta para ver el contenido completo</p>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+  <div class="card cc1" onclick="open_(0)">
+    <div class="card-num">Punto 01</div>
+    <h2>El espacio rural y el espacio urbano</h2>
+    <p class="card-preview">Qué es el poblamiento, criterios de distinción entre rural y urbano, y por qué las diferencias se están reduciendo.</p>
+    <div class="card-footer">Ver contenido completo <span>4 conceptos clave</span></div>
+  </div>
+  <div class="card cc2" onclick="open_(1)">
+    <div class="card-num">Punto 02</div>
+    <h2>Los flujos entre espacios rurales y urbanos</h2>
+    <p class="card-preview">Relaciones bidireccionales de intercambio de personas, recursos y servicios entre el campo y la ciudad.</p>
+    <div class="card-footer">Ver contenido completo <span>2 direcciones de flujo</span></div>
+  </div>
+  <div class="card cc3" onclick="open_(2)">
+    <div class="card-num">Punto 03</div>
+    <h2>Tipos de poblamiento rural y agrario</h2>
+    <p class="card-preview">Diferencia entre espacio natural, rural y agrario. Los tres tipos de hábitat rural según su concentración.</p>
+    <div class="card-footer">Ver contenido completo <span>3 tipos de hábitat</span></div>
+  </div>
+  <div class="card cc4" onclick="open_(3)">
+    <div class="card-num">Punto 04</div>
+    <h2>Origen y evolución de las ciudades</h2>
+    <p class="card-preview">Desde las primeras ciudades neolíticas hasta la desindustrialización del siglo XX y las ciudades posindustriales.</p>
+    <div class="card-footer">Ver contenido completo <span>4 etapas históricas</span></div>
+  </div>
+  <div class="card cc5" onclick="open_(4)">
+    <div class="card-num">Punto 05</div>
+    <h2>Funciones y morfología urbanas</h2>
+    <p class="card-preview">Las cuatro funciones de las ciudades y los tres tipos de trama urbana según su forma y su historia.</p>
+    <div class="card-footer">Ver contenido completo <span>4 funciones · 3 tramas</span></div>
+  </div>
+  <div class="card cc6" onclick="open_(5)">
+    <div class="card-num">Punto 06</div>
+    <h2>La jerarquía urbana: los sistemas de ciudades</h2>
+    <p class="card-preview">Cómo se relacionan y clasifican las ciudades. Del centro comarcal a la gran metrópolis mundial. Europa y España.</p>
+    <div class="card-footer">Ver contenido completo <span>4 niveles jerárquicos</span></div>
+  </div>
+  <div class="card cc7" onclick="open_(6)">
+    <div class="card-num">Punto 07</div>
+    <h2>Las grandes aglomeraciones y los problemas urbanos</h2>
+    <p class="card-preview">Retos ambientales y sociales de las ciudades actuales, con especial atención a las megalópolis del mundo en desarrollo.</p>
+    <div class="card-footer">Ver contenido completo <span>8 problemas urbanos</span></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="bgClose(event)">
+  <div class="modal mc1" id="mo">
+    <div class="mhead">
+      <div class="mhead-l">
+        <div class="mnum" id="mnum"></div>
+        <div class="mtitle" id="mtitle"></div>
+      </div>
+      <button class="mclose" onclick="close_()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D = [
+
+// ── 01 ──────────────────────────────────────────────
+{num:"Punto 01",title:"El espacio rural y el espacio urbano",c:"mc1",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué es el poblamiento?</div>
+  <div class="def">El <strong>poblamiento</strong> es la forma en que las personas ocupan el territorio. Da lugar a dos tipos: el espacio <strong>urbano</strong> y el espacio <strong>rural</strong>.</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Criterios de distinción</div>
+  <table class="t">
+    <tr><th>Criterio</th><th>🌿 Espacio rural</th><th>🏙️ Espacio urbano</th></tr>
+    <tr><td>Tamaño del núcleo</td><td>Menos de 30 000 hab.</td><td>Más de 30 000 hab.</td></tr>
+    <tr><td>Densidad</td><td>Menos de 100 hab/km²</td><td>Alta densidad</td></tr>
+    <tr><td>Actividad económica</td><td>Sector primario (agricultura, ganadería, pesca…)</td><td>Sector terciario (servicios) y secundario (industria)</td></tr>
+    <tr><td>Paisaje</td><td>Espacios abiertos, campos, bosques</td><td>Edificios, infraestructuras, transporte denso</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">¿Por qué se reducen las diferencias hoy?</div>
+  <ul class="clean">
+    <li><strong>Mejoras en el transporte:</strong> las personas pueden vivir en zonas rurales y desplazarse diariamente al trabajo en la ciudad.</li>
+    <li><strong>Traslado de empresas:</strong> algunas se instalan en municipios rurales, acercando el empleo al campo.</li>
+    <li><strong>Teletrabajo:</strong> permite trabajar para empresas urbanas desde cualquier lugar, incluido el mundo rural.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Poblamiento</span><span class="kc">Espacio rural</span><span class="kc">Espacio urbano</span><span class="kc">Teletrabajo</span><span class="kc">Sector primario</span><span class="kc">Sector terciario</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El poblamiento distingue entre espacios rurales (pocos habitantes, actividad agraria) y urbanos (alta densidad, servicios). Hoy, estas diferencias se difuminan gracias al transporte, la descentralización empresarial y el teletrabajo.</p>
+</div>
+`},
+
+// ── 02 ──────────────────────────────────────────────
+{num:"Punto 02",title:"Los flujos entre los espacios rurales y urbanos",c:"mc2",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué son los flujos?</div>
+  <div class="def">Los espacios rurales y urbanos están <strong>interconectados</strong> mediante intercambios continuos de personas, recursos y servicios que circulan en <strong>ambas direcciones</strong>.</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Flujos bidireccionales</div>
+  <div class="two">
+    <div class="box">
+      <h4>🌾 Del campo a la ciudad</h4>
+      <ul class="clean">
+        <li>Agua, energía, alimentos y materias primas para la industria.</li>
+        <li>Mano de obra: personas que se trasladan permanente o temporalmente a trabajar.</li>
+        <li>Espacios de recreo y descanso para los ciudadanos.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>🏙️ De la ciudad al campo</h4>
+      <ul class="clean">
+        <li>Bienes y servicios: sanidad, comercio, ocio, educación.</li>
+        <li>Posibilidad de contacto con gente de diversas procedencias.</li>
+        <li>Turismo rural y cultural: los habitantes urbanos dinamizan la economía local.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Flujos rurales-urbanos</span><span class="kc">Interdependencia</span><span class="kc">Éxodo rural</span><span class="kc">Turismo rural</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Campo y ciudad no son mundos opuestos: se necesitan mutuamente. El rural aporta recursos naturales y mano de obra; la ciudad devuelve servicios, capital y dinamismo cultural. Esta interdependencia es la base del equilibrio territorial.</p>
+</div>
+`},
+
+// ── 03 ──────────────────────────────────────────────
+{num:"Punto 03",title:"Los tipos de poblamiento rural y agrario",c:"mc3",html:`
+<div class="sec">
+  <div class="sec-title">Tres conceptos que se confunden</div>
+  <table class="t">
+    <tr><th>Concepto</th><th>Definición</th><th>Ejemplos</th></tr>
+    <tr><td><strong>Espacio natural</strong></td><td>No ha sido modificado por la acción humana.</td><td>Parque nacional, nacimiento de un río, bosque virgen</td></tr>
+    <tr><td><strong>Espacio rural</strong></td><td>El ser humano ha transformado el espacio natural para actividades no urbanas (no necesariamente agrarias).</td><td>Aldeas, zonas forestales gestionadas, parques eólicos</td></tr>
+    <tr><td><strong>Espacio agrario</strong></td><td>La intervención humana está ligada específicamente a la agricultura y la ganadería.</td><td>Olivar, dehesa, regadío, instalación de ordeño</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Tipos de poblamiento rural</div>
+  <ul class="clean">
+    <li><strong>Poblamiento aislado:</strong> urbanización muy baja, viviendas dispersas y muy alejadas entre sí (masías, cortijos, caseríos).</li>
+    <li><strong>Poblamiento disperso:</strong> núcleos de pequeño tamaño repartidos por el territorio; frecuente en el norte peninsular (Galicia, Asturias, Cantabria).</li>
+    <li><strong>Poblamiento concentrado:</strong> la población rural se agrupa en núcleos con calles y plazas. Típico del sur, interior y Levante peninsular (La Mancha, Andalucía).</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Nueva presión sobre el espacio rural</div>
+  <div class="def">La creciente demanda energética está transformando parcelas antes dedicadas a la agricultura o ganadería en <strong>instalaciones de energía renovable</strong> (parques solares, eólicos…).</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Espacio natural</span><span class="kc">Espacio rural</span><span class="kc">Espacio agrario</span><span class="kc">Poblamiento aislado</span><span class="kc">Poblamiento disperso</span><span class="kc">Poblamiento concentrado</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>No todo lo que no es ciudad es lo mismo: hay que distinguir entre espacio natural (sin huella humana), rural (transformado para usos no urbanos) y agrario (dedicado a agricultura y ganadería). El hábitat rural, además, puede ser aislado, disperso o concentrado según cómo se agrupan las viviendas.</p>
+</div>
+`},
+
+// ── 04 ──────────────────────────────────────────────
+{num:"Punto 04",title:"El origen y la evolución de las ciudades",c:"mc4",html:`
+<div class="sec">
+  <div class="sec-title">Las primeras ciudades</div>
+  <div class="def">Las primeras ciudades surgieron en la <strong>Revolución Neolítica</strong>, tras la aparición de la agricultura y la ganadería. Los excedentes alimentarios permitieron el intercambio comercial, lo que atrajo población y generó los primeros núcleos urbanos (Çatal Höyük, Mohenjo-Daro).</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Evolución histórica de las ciudades preindustriales</div>
+  <table class="t">
+    <tr><th>Etapa</th><th>Características principales</th></tr>
+    <tr><td><strong>Edad Antigua</strong></td><td>Ciudades-Estado mesopotámicas; polis griegas que diferenciaban lo urbano y lo rural; los romanos extendieron la red urbana por Europa y el norte de África.</td></tr>
+    <tr><td><strong>Edad Media</strong></td><td>Ciudades amuralladas, calles estrechas y sinuosas, articuladas en torno a plazas y centros religiosos (catedrales, mezquitas). Alternancia de auge y decadencia.</td></tr>
+    <tr><td><strong>Edad Moderna</strong></td><td>Planificación del espacio urbano. Los monarcas embellecen las ciudades (palacios, jardines, grandes avenidas) para mostrar su poder.</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">La Revolución Industrial (siglo XIX)</div>
+  <ul class="clean">
+    <li>Se derriban las murallas medievales.</li>
+    <li>Las fábricas se instalan en las ciudades y atraen a campesinos → crecimiento descontrolado.</li>
+    <li>Surgen barrios obreros con malas condiciones higiénicas, cerca de las industrias.</li>
+    <li>La burguesía reside en los <strong>ensanches</strong>, más alejados, con mejores viviendas (plano en cuadrícula).</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Las ciudades posindustriales (siglo XX en adelante)</div>
+  <ul class="clean">
+    <li><strong>Desindustrialización:</strong> la producción industrial se traslada a países con menores costes (<strong>deslocalización</strong>).</li>
+    <li>Los antiguos espacios industriales se reconvierten en viviendas, oficinas, centros culturales o zonas verdes.</li>
+    <li>El alto precio del suelo en el centro empuja a los jóvenes a la periferia, generando áreas metropolitanas extensas.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Revolución Neolítica</span><span class="kc">Excedente</span><span class="kc">Revolución Industrial</span><span class="kc">Ensanche</span><span class="kc">Desindustrialización</span><span class="kc">Deslocalización</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Las ciudades nacen con la agricultura y evolucionan en cada época: de las polis antiguas a las ciudades medievales amuralladas, de los ensanches industriales a las metrópolis actuales marcadas por la deslocalización y la reconversión de espacios fabriles.</p>
+</div>
+`},
+
+// ── 05 ──────────────────────────────────────────────
+{num:"Punto 05",title:"Funciones y morfología urbanas",c:"mc5",html:`
+<div class="sec">
+  <div class="sec-title">Las funciones de las ciudades</div>
+  <ul class="clean">
+    <li><strong>Función comercial:</strong> bancos, seguros, transporte… Se han ido trasladando a la periferia en busca de suelo más barato. Ejemplos: grandes superficies comerciales en las afueras.</li>
+    <li><strong>Función industrial:</strong> la industria se desarrolló históricamente en las ciudades, pero las más contaminantes se han trasladado a la periferia o a otros países. Necesita cercanía a servicios e I+D.</li>
+    <li><strong>Función política y administrativa:</strong> las capitales de Estado y de regiones albergan organismos públicos nacionales e internacionales, concentrando funcionarios y poder de decisión.</li>
+    <li><strong>Función cultural:</strong> ciudades universitarias (Cambridge, Salamanca), de patrimonio histórico (Venecia, Toledo), de peregrinación (Roma, Santiago) o de festivales gastronómicos y musicales.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">La morfología urbana y sus factores</div>
+  <div class="def">La <strong>morfología urbana</strong> es la distribución de los elementos de una ciudad en el espacio. Depende de dos factores: la <strong>topografía</strong> (llanura, costa, montaña…) y el <strong>pasado histórico</strong> de la ciudad.</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Los tres tipos de trama urbana</div>
+  <table class="t">
+    <tr><th>Trama</th><th>Características</th><th>Origen típico</th></tr>
+    <tr><td><strong>Irregular</strong></td><td>Calles estrechas y sinuosas, resultado de un crecimiento espontáneo y la adaptación al terreno.</td><td>Ciudades medievales (cascos históricos, medinas árabes)</td></tr>
+    <tr><td><strong>En cuadrícula (damero)</strong></td><td>Calles paralelas y perpendiculares formando manzanas regulares.</td><td>Ensanches del siglo XIX (Eixample de Barcelona), ciudades coloniales</td></tr>
+    <tr><td><strong>Radiocéntrica</strong></td><td>Calles que parten de un núcleo central (plaza o edificio emblemático) cortadas por anillos concéntricos.</td><td>Ciudades medievales con función defensiva; capitales con gran plaza central</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Morfología urbana</span><span class="kc">Topografía</span><span class="kc">Trama irregular</span><span class="kc">Trama en cuadrícula</span><span class="kc">Trama radiocéntrica</span><span class="kc">Función cultural</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Las ciudades no solo tienen una forma: cumplen funciones concretas (comercial, industrial, política, cultural) que moldean su organización interna. Su aspecto exterior —la morfología— refleja su historia y su geografía a través de tres tipos de trama: irregular, en cuadrícula o radiocéntrica.</p>
+</div>
+`},
+
+// ── 06 ──────────────────────────────────────────────
+{num:"Punto 06",title:"La jerarquía urbana: los sistemas de ciudades",c:"mc6",html:`
+<div class="sec">
+  <div class="sec-title">¿Cómo se relacionan las ciudades?</div>
+  <ul class="clean">
+    <li><strong>Flujo pendulante:</strong> movimiento de personas entre el lugar de residencia y el de trabajo, que se produce en ambas direcciones.</li>
+    <li><strong>Redes de transporte:</strong> el crecimiento urbano exige infraestructuras que conecten todos los puntos de la ciudad y la región.</li>
+    <li><strong>Absorción:</strong> las ciudades que crecen mucho acaban integrando núcleos cercanos formando <strong>megalópolis</strong> (más de 10 millones de habitantes).</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Los 4 niveles de la jerarquía urbana (escala mundial)</div>
+  <table class="t">
+    <tr><th>Nivel</th><th>Población</th><th>Características</th></tr>
+    <tr><td><strong>Centros comarcales</strong></td><td>&lt; 200 000 hab.</td><td>Prestan servicios básicos a los núcleos rurales del entorno.</td></tr>
+    <tr><td><strong>Metrópolis regionales</strong></td><td>200 000 – 1 M hab.</td><td>Centro administrativo y comercial de su región. Atraen población y actividad económica.</td></tr>
+    <tr><td><strong>Centros nacionales</strong></td><td>&gt; 1 M hab.</td><td>Ciudades más importantes del país. Función política y administrativa sobre todo el territorio.</td></tr>
+    <tr><td><strong>Grandes metrópolis mundiales</strong></td><td>&gt; 10 M hab.</td><td>Influencia global. Concentran finanzas, I+D y servicios de primer nivel (Nueva York, Tokio, Londres…).</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">El sistema urbano europeo</div>
+  <ul class="clean">
+    <li>Europa tiene cerca del <strong>80 %</strong> de su población en núcleos urbanos.</li>
+    <li>Gran presencia de ciudades pequeñas y medianas (60 % de la población en ciudades &lt; 200 000 hab.), distanciadas unos 15 km entre sí.</li>
+    <li><strong>Dorsal europea:</strong> de Londres a Milán, el espacio más urbanizado. Incluye el <strong>triángulo de oro</strong> (Londres–París–Colonia).</li>
+    <li>Otros ejes: Arco atlántico, Arco mediterráneo, Eje del Danubio, Eje báltico, Eje Volga-Urales, Llanura del Dniéper.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">La jerarquía urbana española</div>
+  <table class="t">
+    <tr><th>Categoría</th><th>Población</th><th>Ciudades</th></tr>
+    <tr><td><strong>Metrópolis nacionales</strong></td><td>&gt; 3 M hab.</td><td>Madrid, Barcelona</td></tr>
+    <tr><td><strong>Metrópolis regionales</strong></td><td>500 000 – 1,5 M hab.</td><td>Valencia, Sevilla, Málaga, Bilbao, Zaragoza</td></tr>
+    <tr><td><strong>Metrópolis subregionales</strong></td><td>250 000 – 500 000 hab.</td><td>Murcia, Alicante, Valladolid, Vigo, A Coruña, Palma, S. Cruz de Tenerife, Las Palmas</td></tr>
+    <tr><td><strong>Ciudades medias</strong></td><td>50 000 – 200 000 hab.</td><td>Burgos, Cádiz, Logroño, San Sebastián…</td></tr>
+    <tr><td><strong>Centros comarcales</strong></td><td>10 000 – 50 000 hab.</td><td>Haro, Astorga, Zafra, Villena…</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Distribución de las ciudades en España</div>
+  <ul class="clean">
+    <li>La mayoría se concentra en el <strong>litoral peninsular</strong> y los dos archipiélagos.</li>
+    <li>Excepciones en el interior: <strong>Madrid</strong> y <strong>Zaragoza</strong>.</li>
+    <li>Principales ejes: franja atlántica gallega, franja cantábrica, área metropolitana de Madrid, valle del Ebro, corredor mediterráneo, ejes andaluces, ejes insulares balear y canario.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Jerarquía urbana</span><span class="kc">Flujo pendulante</span><span class="kc">Megalópolis</span><span class="kc">Dorsal europea</span><span class="kc">Triángulo de oro</span><span class="kc">Metrópolis nacional</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Las ciudades se organizan en jerarquías según su población, actividad e interconexión: desde los centros comarcales hasta las megalópolis mundiales. En Europa destaca la dorsal Londres–Milán; en España, el eje litoral y las metrópolis de Madrid y Barcelona lideran el sistema urbano.</p>
+</div>
+`},
+
+// ── 07 ──────────────────────────────────────────────
+{num:"Punto 07",title:"Las grandes aglomeraciones y los problemas urbanos",c:"mc7",html:`
+<div class="sec">
+  <div class="sec-title">El crecimiento de las grandes ciudades</div>
+  <div class="def">Las ciudades de los <strong>países menos desarrollados</strong> crecen muy rápido por su alta natalidad y el <strong>éxodo rural</strong>. Este crecimiento es desordenado: barriadas sin servicios básicos, desempleo, violencia y malas condiciones higiénicas. En 2030, más del <strong>60 % de la población mundial</strong> vivirá en ciudades.</div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">¿Son las megalópolis un problema o una solución?</div>
+  <div class="two">
+    <div class="box">
+      <h4>⚠️ Desafíos</h4>
+      <ul class="clean">
+        <li>Abastecimiento energético.</li>
+        <li>Gestión de residuos a gran escala.</li>
+        <li>Suministro de agua y alimentos.</li>
+        <li>Planificación urbana desbordada.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>✅ Ventajas (visión alternativa)</h4>
+      <ul class="clean">
+        <li>El poblamiento disperso es más destructivo ambientalmente.</li>
+        <li>Las megalópolis son más eficientes en coste económico.</li>
+        <li>Concentran recursos e infraestructuras.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Problemas ambientales</div>
+  <ul class="clean">
+    <li><strong>Calidad del aire:</strong> la contaminación de coches e industrias deteriora la salud de la población.</li>
+    <li><strong>Residuos urbanos:</strong> materia orgánica, plásticos, electrónica… En España se generan 485 kg por habitante y año (INE).</li>
+    <li><strong>Contaminación acústica y lumínica:</strong> el ruido (tráfico, obras, ocio) y el exceso de iluminación nocturna alteran el sueño y aumentan el consumo energético.</li>
+    <li><strong>Consumo de recursos naturales:</strong> el 75 % del consumo mundial de recursos se da en ciudades, llevando al límite su capacidad de regeneración.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Problemas sociales</div>
+  <ul class="clean">
+    <li><strong>Acceso a la vivienda:</strong> el suelo se usa como inversión, lo que encarece el precio y dificulta el acceso a una vivienda digna, especialmente para los jóvenes.</li>
+    <li><strong>Gentrificación:</strong> el precio del centro es tan alto que lo ocupan hoteles y apartamentos turísticos; el comercio tradicional es reemplazado por superficies comerciales en la periferia, alejando a los vecinos del centro.</li>
+    <li><strong>Segregación:</strong> la concentración de inmigrantes en barrios concretos puede derivar en guetos y exclusión social.</li>
+    <li><strong>Falta de servicios públicos:</strong> déficit de parques, instalaciones deportivas y servicios de sanidad y educación saturados; ciudades poco adaptadas a personas con discapacidad.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Éxodo rural</span><span class="kc">Megalópolis</span><span class="kc">Contaminación atmosférica</span><span class="kc">Residuos urbanos</span><span class="kc">Gentrificación</span><span class="kc">Segregación</span><span class="kc">Contaminación acústica</span><span class="kc">Deslocalización</span>
+</div>
+
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El rápido crecimiento urbano, especialmente en países en desarrollo, genera graves problemas ambientales (contaminación, residuos, sobreconsumo) y sociales (precio de la vivienda, gentrificación, segregación). Las megalópolis son al mismo tiempo el mayor reto y, para algunos geógrafos, la mejor solución de eficiencia territorial.</p>
+</div>
+`}
+];
+
+function open_(i){
+  const d=D[i], ov=document.getElementById('ov'), mo=document.getElementById('mo');
+  mo.className='modal '+d.c;
+  document.getElementById('mnum').textContent=d.num;
+  document.getElementById('mtitle').textContent=d.title;
+  document.getElementById('mbody').innerHTML=d.html;
+  ov.classList.add('on');
+  document.body.style.overflow='hidden';
+  ov.scrollTop=0;
+}
+function close_(){
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow='';
+}
+function bgClose(e){if(e.target===document.getElementById('ov'))close_();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_();});
+</script>
+</body>
+</html>
